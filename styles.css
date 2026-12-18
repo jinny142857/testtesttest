@@ -679,9 +679,9 @@ img {
   right: -10px;
 }
 
-/* 투명 배경 육각형 배지 그림이 들어간 경우 (회색 자리 틀 제거, 미획득 흑백 유지) */
+/* 투명 배경 모양별 배지 그림이 들어간 경우 (회색 자리 틀 제거, 미획득 흑백 유지) */
 .badge-tile.has-image {
-  width: 48px;
+  width: 58px;
   height: 54px;
   padding: 0;
   background: transparent;
@@ -692,7 +692,7 @@ img {
 .badge-tile.has-image::before {
   top: -8px;
   width: 12px;
-  height: 8px;
+  height: 18px;
   z-index: 0;
 }
 
@@ -727,25 +727,25 @@ img {
 }
 
 .badge-tile--md.has-image {
-  width: 76px;
-  height: 88px;
+  width: 96px;
+  height: 90px;
 }
 
 .badge-tile--md.has-image::before {
   top: -8px;
   width: 14px;
-  height: 10px;
+  height: 24px;
 }
 
 .badge-tile--lg.has-image {
-  width: 144px;
+  width: 176px;
   height: 168px;
 }
 
 .badge-tile--lg.has-image::before {
   top: -10px;
   width: 18px;
-  height: 12px;
+  height: 38px;
 }
 
 .badge-tile--lg.has-image .badge-tile-inner img {
@@ -856,10 +856,17 @@ img {
 
 .start-actions {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 10px;
   padding-top: 4px;
+}
+
+.start-hub-btn {
+  min-height: 44px;
+  padding: 6px 20px;
+  font-size: clamp(0.88rem, 1.25vw, 0.98rem);
 }
 
 /* --------------------------------------------------------------------------
@@ -1588,6 +1595,1030 @@ img {
 
 .feedback-icon--warn {
   background: var(--status-warn);
+}
+
+/* 실제 디벗 화면을 흉내 낸 상황 미션 (기존 색·글꼴·카드 모양만 사용) */
+.window-body--mission {
+  padding-top: clamp(8px, 1.2vh, 14px);
+  padding-bottom: clamp(8px, 1.1vh, 14px);
+}
+
+.window-footer--mission {
+  padding: clamp(8px, 1.2vh, 12px) clamp(16px, 2.8vw, 34px) clamp(8px, 1.3vh, 14px);
+}
+
+.window-footer--mission .btn {
+  min-height: 44px;
+}
+
+.footer-spacer {
+  display: inline-block;
+  min-width: 76px;
+  flex-shrink: 0;
+}
+
+.mission-sim-layout {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(5px, 0.95vh, 11px);
+}
+
+.mission-sim-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mission-sim-head-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mission-tag {
+  flex-shrink: 0;
+  padding: 2px 10px;
+  background: var(--accent);
+  color: var(--ink);
+  border: var(--border);
+  box-shadow: 2px 2px 0 var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(0.84rem, 1.2vw, 0.98rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.mission-sim-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.22rem, 2.1vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.18;
+  word-break: keep-all;
+}
+
+.mission-prompt {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mission-situation {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(0.98rem, 1.45vw, 1.16rem);
+  line-height: 1.35;
+  color: var(--ink-muted);
+  word-break: keep-all;
+}
+
+.mission-instruction {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.12rem, 1.85vw, 1.42rem);
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+/* 가로형 디벗 태블릿 조작 화면 카드 */
+.mission-device {
+  flex: 0 1 auto;
+  display: flex;
+  align-items: stretch;
+  gap: 7px;
+  padding: clamp(5px, 0.8vh, 8px) clamp(7px, 1vw, 10px) clamp(5px, 0.8vh, 8px) clamp(5px, 0.8vh, 8px);
+  background: var(--ink);
+  border: var(--border);
+  box-shadow: 4px 4px 0 rgba(62, 39, 35, 0.35);
+}
+
+.mission-device-dot {
+  flex: 0 0 7px;
+  align-self: center;
+  width: 7px;
+  height: 24px;
+  background: var(--surface-card);
+  border: 1px solid var(--ink-muted);
+}
+
+.mission-device-screen {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: var(--surface-card);
+  border: var(--border-thin);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.mission-appbar {
+  flex: 0 0 auto;
+  padding: clamp(4px, 0.7vh, 6px) 12px;
+  background: var(--surface-window);
+  border-bottom: var(--border-thin);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mission-appbar-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: clamp(0.86rem, 1.25vw, 1rem);
+  font-weight: 700;
+  color: var(--ink);
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mission-appbar-icon {
+  font-size: 1.15em;
+  line-height: 1;
+}
+
+.mission-step-pills {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.mission-step-caption {
+  margin-right: 3px;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.mission-step-pill {
+  width: 22px;
+  height: 22px;
+  background: var(--surface-white);
+  color: var(--ink-muted);
+  border: 2px dashed rgba(62, 39, 35, 0.45);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mission-step-pill.is-current {
+  background: var(--accent);
+  color: var(--ink);
+  border: var(--border-thin);
+}
+
+.mission-step-pill.is-done {
+  background: var(--status-ok);
+  color: var(--ink);
+  border: var(--border-thin);
+}
+
+.mission-step-arrow {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  line-height: 1;
+}
+
+.mission-step-pip {
+  width: 16px;
+  height: 16px;
+  background: var(--surface-white);
+  border: 2px dashed rgba(62, 39, 35, 0.45);
+  display: inline-block;
+}
+
+.mission-step-pip.is-done {
+  background: var(--status-ok);
+  border: var(--border-thin);
+}
+
+.mission-order-grid {
+  padding: clamp(8px, 1.3vh, 14px) clamp(10px, 1.6vw, 16px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 1.2vh, 12px);
+}
+
+.mission-order-btn {
+  width: 100%;
+  min-height: clamp(50px, 8.2vh, 80px);
+  padding: clamp(7px, 1.1vh, 12px) clamp(10px, 1.4vw, 14px);
+  background: var(--surface-white);
+  color: var(--ink);
+  border: var(--border);
+  box-shadow: var(--shadow-btn);
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.3vw, 14px);
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 100ms var(--ease-settle), box-shadow 100ms var(--ease-settle),
+    background-color 140ms var(--ease-settle);
+}
+
+.mission-order-btn:hover:not(:disabled) {
+  background: #fff4d8;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.mission-order-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.mission-order-btn:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.mission-order-btn.is-correct {
+  background: #dff4e3;
+  box-shadow: 2px 2px 0 var(--ink);
+  transform: translate(2px, 2px);
+}
+
+.mission-order-btn.is-just-picked {
+  animation: missionCardPop 240ms var(--ease-settle) both;
+}
+
+.mission-order-btn.is-wrong {
+  background: #fce2e0;
+  animation: missionShake 360ms ease-in-out both;
+}
+
+.mission-order-num {
+  width: clamp(38px, 5vw, 46px);
+  height: clamp(38px, 5vw, 46px);
+  flex-shrink: 0;
+  background: var(--surface-window);
+  color: var(--ink-muted);
+  border: 2px dashed var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.7vw, 1.35rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mission-order-btn.is-correct .mission-order-num {
+  background: var(--status-ok);
+  color: var(--ink);
+  border: var(--border);
+}
+
+.mission-order-btn.is-wrong .mission-order-num {
+  background: var(--status-warn);
+  color: var(--surface-white);
+  border: var(--border);
+}
+
+.mission-order-emoji {
+  flex-shrink: 0;
+  font-size: clamp(1.85rem, 3vw, 2.4rem);
+  line-height: 1;
+}
+
+.mission-order-text {
+  font-family: var(--font-body);
+  font-size: clamp(1.06rem, 1.6vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+/* 공통 5개 카드 균형 배치 (가로: 2+2+1 가운데 정렬, 세로: 1열) */
+.mission-card-wrap {
+  padding: clamp(6px, 0.9vh, 12px) clamp(10px, 1.5vw, 15px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(6px, 0.9vh, 10px);
+}
+
+.mission-card-wrap > :last-child:nth-child(odd) {
+  flex: 0 1 74%;
+  max-width: 680px;
+}
+
+.mission-item-emoji {
+  flex-shrink: 0;
+  font-size: clamp(1.5rem, 2.25vw, 1.95rem);
+  line-height: 1;
+}
+
+.mission-item-text {
+  font-family: var(--font-body);
+  font-size: clamp(0.9rem, 1.24vw, 1.04rem);
+  font-weight: 700;
+  line-height: 1.26;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+/* 2) 합목적성: 디벗 알림 창 */
+.mission-notif-card {
+  flex: 0 1 calc(50% - clamp(4px, 0.55vh, 6px));
+  min-width: 0;
+  min-height: clamp(50px, 6.8vh, 62px);
+  padding: clamp(4px, 0.65vh, 8px) clamp(7px, 1vw, 11px);
+  background: var(--surface-white);
+  border: var(--border);
+  box-shadow: none;
+  cursor: default;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  transition: background-color 140ms var(--ease-settle);
+}
+
+.mission-notif-card .mission-item-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.mission-notif-card.is-wrong {
+  background: #fce2e0;
+  animation: missionShake 360ms ease-in-out both;
+}
+
+.mission-notif-card.is-dismissed {
+  display: none;
+}
+
+.mission-notif-close {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: var(--surface-window);
+  color: var(--ink);
+  border: var(--border-thin);
+  box-shadow: 2px 2px 0 var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 100ms var(--ease-settle), box-shadow 100ms var(--ease-settle),
+    background-color 140ms var(--ease-settle);
+}
+
+.mission-notif-close:hover:not(:disabled) {
+  background: #fce2e0;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.mission-notif-close:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.mission-notif-close:disabled {
+  opacity: 0.45;
+  cursor: default;
+  box-shadow: none;
+}
+
+.mission-notif-kept-note {
+  margin: 0;
+  padding: 2px 12px clamp(8px, 1.1vh, 12px);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(0.88rem, 1.25vw, 1rem);
+  font-weight: 700;
+  color: #24612f;
+}
+
+/* 3) 포용성: 모둠 활동 채팅방 */
+.mission-device-screen--chat {
+  background: var(--bg-grid);
+}
+
+.mission-chat-wrap {
+  padding-top: clamp(11px, 1.5vh, 15px);
+  row-gap: clamp(10px, 1.4vh, 13px);
+}
+
+.mission-chat-btn {
+  flex: 0 1 calc(50% - clamp(4px, 0.55vh, 6px));
+  min-width: 0;
+  min-height: clamp(46px, 6.8vh, 64px);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+}
+
+.mission-chat-btn:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.mission-chat-avatar {
+  flex: 0 0 auto;
+  width: clamp(36px, 4.6vw, 44px);
+  height: clamp(36px, 4.6vw, 44px);
+  background: var(--surface-card);
+  border: var(--border-thin);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1.4rem, 2.1vw, 1.8rem);
+  line-height: 1;
+}
+
+.mission-chat-bubble {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: clamp(7px, 0.95vh, 10px) clamp(9px, 1.2vw, 13px) clamp(5px, 0.7vh, 8px);
+  background: var(--surface-white);
+  border: var(--border);
+  box-shadow: var(--shadow-btn-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  transition: transform 100ms var(--ease-settle), box-shadow 100ms var(--ease-settle),
+    background-color 140ms var(--ease-settle);
+}
+
+.mission-chat-bubble::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 6px 8px 6px 0;
+  border-color: transparent var(--ink) transparent transparent;
+}
+
+.mission-chat-btn:hover:not(:disabled) .mission-chat-bubble {
+  background: #fff4d8;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.mission-chat-btn:active:not(:disabled) .mission-chat-bubble {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.mission-chat-btn.is-correct .mission-chat-bubble {
+  background: #dff4e3;
+  box-shadow: 2px 2px 0 var(--ink);
+  transform: translate(1px, 1px);
+}
+
+.mission-chat-btn.is-just-picked .mission-chat-bubble {
+  animation: missionCardPop 240ms var(--ease-settle) both;
+}
+
+.mission-chat-btn.is-wrong .mission-chat-bubble {
+  background: #fce2e0;
+  animation: missionShake 360ms ease-in-out both;
+}
+
+.mission-changed-tag {
+  position: absolute;
+  top: -9px;
+  right: 8px;
+  padding: 0 6px;
+  background: var(--status-ok);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* 4) 안전성: 공개 질문 게시판 글쓰기 창 */
+.mission-post-composer {
+  padding: clamp(8px, 1.3vh, 14px) clamp(12px, 1.8vw, 18px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.1vh, 12px);
+}
+
+.mission-post-meta {
+  padding: 5px 12px;
+  background: var(--surface-white);
+  border: var(--border-thin);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mission-post-subject {
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 1.3vw, 1.05rem);
+  font-weight: 700;
+  color: var(--ink);
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mission-post-scope {
+  flex-shrink: 0;
+  padding: 1px 8px;
+  background: #fce2e0;
+  color: var(--ink);
+  border: var(--border-thin);
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  pointer-events: none;
+  user-select: none;
+}
+
+.mission-post-paper {
+  margin: 0;
+  padding: clamp(8px, 1.3vh, 16px) clamp(12px, 1.8vw, 18px);
+  background: var(--surface-white);
+  border: var(--border-thin);
+  font-family: var(--font-body);
+  font-size: clamp(0.98rem, 1.5vw, 1.22rem);
+  line-height: 2.15;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.mission-mask-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  margin: 2px 3px;
+  padding: 2px 11px;
+  vertical-align: middle;
+  background: var(--surface-window);
+  color: var(--ink);
+  border: var(--border-thin);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--font-body);
+  font-size: clamp(0.96rem, 1.48vw, 1.18rem);
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 100ms var(--ease-settle), box-shadow 100ms var(--ease-settle),
+    background-color 140ms var(--ease-settle);
+}
+
+.mission-mask-emoji {
+  font-size: 1.25em;
+  line-height: 1;
+}
+
+.mission-mask-chip:hover:not(:disabled) {
+  background: #fff4d8;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.mission-mask-chip:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.mission-mask-chip:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.mission-mask-chip.is-correct {
+  background: var(--ink);
+  color: #dff4e3;
+  border-color: var(--status-ok);
+  box-shadow: none;
+  transform: translate(1px, 1px);
+}
+
+.mission-mask-chip.is-just-picked {
+  animation: missionCardPop 240ms var(--ease-settle) both;
+}
+
+.mission-mask-chip.is-wrong {
+  background: #fce2e0;
+  border-color: var(--status-warn);
+  animation: missionShake 360ms ease-in-out both;
+}
+
+/* 5) 투명성: 발표 자료 슬라이드 */
+.mission-device-screen--slide {
+  background: var(--surface-white);
+}
+
+.mission-device-screen--slide .mission-appbar {
+  border-bottom: var(--border);
+}
+
+.mission-slide-btn {
+  flex: 0 1 calc(50% - clamp(4px, 0.55vh, 6px));
+  min-width: 0;
+  min-height: clamp(46px, 6.4vh, 64px);
+  padding: clamp(4px, 0.65vh, 8px) clamp(9px, 1.2vw, 12px);
+  background: var(--surface-card);
+  color: var(--ink);
+  border: var(--border);
+  box-shadow: var(--shadow-btn-sm);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 100ms var(--ease-settle), box-shadow 100ms var(--ease-settle),
+    background-color 140ms var(--ease-settle);
+}
+
+.mission-slide-btn:hover:not(:disabled) {
+  background: #fff4d8;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.mission-slide-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.mission-slide-btn:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.mission-slide-btn.is-correct {
+  background: #dff4e3;
+  box-shadow: 2px 2px 0 var(--ink);
+  transform: translate(1px, 1px);
+}
+
+.mission-slide-btn.is-just-picked {
+  animation: missionCardPop 240ms var(--ease-settle) both;
+}
+
+.mission-slide-btn.is-wrong {
+  background: #fce2e0;
+  animation: missionShake 360ms ease-in-out both;
+}
+
+.mission-slide-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.mission-sticker-slot {
+  padding: 0 7px;
+  background: var(--surface-white);
+  color: var(--ink-muted);
+  border: 2px dashed rgba(62, 39, 35, 0.42);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.mission-sticker-stamp {
+  padding: 1px 8px;
+  background: var(--accent-safety);
+  color: var(--ink);
+  border: var(--border-thin);
+  box-shadow: 2px 2px 0 var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transform: rotate(-1.5deg);
+}
+
+/* 미션 완료 후에는 남아 있는 보기 카드가 더 눌릴 것처럼 반응하지 않게 정돈 */
+.mission-device-screen.is-mission-done .mission-chat-btn,
+.mission-device-screen.is-mission-done .mission-mask-chip,
+.mission-device-screen.is-mission-done .mission-slide-btn {
+  cursor: default;
+}
+
+.mission-device-screen.is-mission-done .mission-chat-btn:hover:not(:disabled) .mission-chat-bubble,
+.mission-device-screen.is-mission-done .mission-chat-btn:active:not(:disabled) .mission-chat-bubble {
+  background: var(--surface-white);
+  transform: none;
+  box-shadow: var(--shadow-btn-sm);
+}
+
+.mission-device-screen.is-mission-done .mission-mask-chip:hover:not(:disabled),
+.mission-device-screen.is-mission-done .mission-mask-chip:active:not(:disabled) {
+  background: var(--surface-window);
+  transform: none;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.mission-device-screen.is-mission-done .mission-slide-btn:hover:not(:disabled),
+.mission-device-screen.is-mission-done .mission-slide-btn:active:not(:disabled) {
+  background: var(--surface-card);
+  transform: none;
+  box-shadow: var(--shadow-btn-sm);
+}
+
+/* 미션 모아보기 화면 (첫 화면 아래 체험용) */
+.window-body--mission-hub {
+  justify-content: center;
+  gap: clamp(12px, 2vh, 20px);
+}
+
+.mission-hub-head {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.mission-hub-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.4vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.mission-hub-desc {
+  margin: 0;
+  font-size: clamp(0.94rem, 1.35vw, 1.08rem);
+  color: var(--ink-muted);
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.mission-hub-grid {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(10px, 1.5vw, 16px);
+}
+
+.mission-hub-card {
+  --hub-color: var(--accent);
+  flex: 0 1 calc(33.333% - 12px);
+  min-width: 220px;
+  padding: 0;
+  background: var(--surface-card);
+  color: var(--ink);
+  border: var(--border);
+  box-shadow: var(--shadow-btn);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 100ms var(--ease-settle), box-shadow 100ms var(--ease-settle),
+    background-color 140ms var(--ease-settle);
+}
+
+.mission-hub-card:hover {
+  background: var(--surface-white);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.mission-hub-card:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.mission-hub-bar {
+  height: 12px;
+  width: 100%;
+  background: var(--hub-color);
+  border-bottom: var(--border-thin);
+}
+
+.mission-hub-card-body {
+  padding: clamp(10px, 1.5vh, 14px) 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.mission-hub-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.mission-hub-value {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.mission-hub-status {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.mission-hub-card.is-tried .mission-hub-status {
+  color: #24612f;
+}
+
+.mission-hub-icon {
+  font-size: clamp(2rem, 3.2vw, 2.5rem);
+  line-height: 1.05;
+  margin: 2px 0;
+}
+
+.mission-hub-name {
+  font-family: var(--font-display);
+  font-size: clamp(0.98rem, 1.38vw, 1.12rem);
+  font-weight: 700;
+  line-height: 1.3;
+  word-break: keep-all;
+}
+
+.mission-hub-mode {
+  padding: 2px 8px;
+  background: var(--surface-window);
+  border: 2px dashed rgba(62, 39, 35, 0.42);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+/* 결과 칸: 안내 / 힌트 / 미션 완료 + [약속 보러 가기] */
+.mission-result {
+  flex: 0 0 auto;
+  min-height: clamp(50px, 7.6vh, 66px);
+  padding: clamp(6px, 1vh, 10px) clamp(12px, 1.6vw, 16px);
+  background: var(--surface-card);
+  border: var(--border);
+  box-shadow: var(--shadow-btn-sm);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mission-result.is-idle {
+  border: 2px dashed rgba(62, 39, 35, 0.45);
+  box-shadow: none;
+  background: rgba(255, 248, 236, 0.88);
+}
+
+.mission-result.is-wrong {
+  background: #fce2e0;
+}
+
+.mission-result.is-correct {
+  background: #dff4e3;
+  box-shadow: var(--shadow-btn);
+}
+
+.mission-next-badge {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  background: var(--accent);
+  color: var(--ink);
+  border: var(--border-thin);
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mission-result-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mission-result-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.08rem, 1.65vw, 1.28rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.mission-result-text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(0.9rem, 1.28vw, 1.06rem);
+  line-height: 1.32;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.mission-result-text--hint {
+  font-weight: 700;
+}
+
+.mission-next-btn {
+  flex-shrink: 0;
+}
+
+@keyframes missionShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes missionCardPop {
+  0% {
+    transform: translate(2px, 2px) scale(0.97);
+  }
+  60% {
+    transform: translate(1px, 1px) scale(1.02);
+  }
+  100% {
+    transform: translate(2px, 2px) scale(1);
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -2327,8 +3358,8 @@ img {
   }
 
   .badge-tile.has-image {
-    width: 44px;
-    height: 50px;
+    width: 50px;
+    height: 48px;
   }
 
   .badge-tile-name {
@@ -2337,6 +3368,66 @@ img {
 
   .dock-label {
     display: none;
+  }
+
+  .mission-device {
+    padding: 6px;
+    gap: 0;
+  }
+
+  .mission-device-dot {
+    display: none;
+  }
+
+  .mission-order-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .mission-order-btn {
+    min-height: 54px;
+    padding: 8px 12px;
+  }
+
+  .mission-order-emoji {
+    font-size: 1.65rem;
+  }
+
+  .mission-result {
+    flex-wrap: wrap;
+    gap: 8px 10px;
+  }
+
+  .mission-next-btn {
+    width: 100%;
+  }
+
+  .footer-spacer {
+    display: none;
+  }
+
+  .mission-notif-card,
+  .mission-chat-btn,
+  .mission-slide-btn,
+  .mission-card-wrap > :last-child:nth-child(odd) {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .mission-post-paper {
+    line-height: 2.15;
+    padding: 10px 12px;
+  }
+
+  .mission-mask-chip {
+    min-height: 44px;
+    padding: 2px 9px;
+  }
+
+  .mission-hub-card {
+    flex: 1 1 calc(50% - 8px);
+    min-width: 150px;
   }
 }
 
@@ -2351,8 +3442,8 @@ img {
   }
 
   .badge-tile.has-image {
-    width: 40px;
-    height: 46px;
+    width: 44px;
+    height: 42px;
   }
 
   .badge-tile-name {
@@ -2423,7 +3514,60 @@ img {
   }
 }
 
-/* 매우 낮은 창 높이(예: 560px 미만 분할 화면)에서만 본문 스크롤 허용 */
+/* 낮은 창 높이(예: 북마크 바가 열린 720p·분할 화면)에서만 본문 스크롤 허용 */
+@media (max-height: 700px) {
+  .window-body--mission,
+  .window-body--mission-hub {
+    overflow-y: auto;
+  }
+
+  .mission-sim-layout {
+    justify-content: flex-start;
+  }
+
+  .window-body--mission-hub {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 720px) {
+  .window-footer--mission-preview .footer-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .mission-step-caption {
+    display: none;
+  }
+
+  .mission-step-pill {
+    width: 19px;
+    height: 19px;
+    font-size: 0.72rem;
+  }
+
+  .mission-appbar {
+    padding: 5px 8px;
+    gap: 6px;
+  }
+
+  .mission-hub-card {
+    flex: 1 1 100%;
+  }
+
+  .mission-hub-card-body {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .mission-hub-icon {
+    font-size: 1.7rem;
+  }
+}
+
 @media (max-height: 560px) {
   .window-body:not(.window-body--cert) {
     overflow-y: auto;
