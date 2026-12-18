@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>서울원광초등학교 AI·에듀테크 활용 약속</title>
+    <meta
+      name="description"
+      content="서울특별시교육청 가이드라인을 바탕으로 만든 초등학생용 AI·에듀테크 활용 약속 웹앱(나만의 디벗 키링 공방)."
+    />
+    <meta property="og:title" content="서울원광초등학교 AI·에듀테크 활용 약속" />
+    <meta
+      property="og:description"
+      content="서울특별시교육청 가이드라인을 바탕으로 만든 초등학생용 AI·에듀테크 활용 약속 웹앱(나만의 디벗 키링 공방)."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- 한글 웹폰트: 제목(갈무리11 픽셀) + 본문(고운돋움) / 오프라인 시 시스템 글꼴로 자동 표시 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css"
+    />
+
+    <!-- 맨 앞에 / 없는 상대 경로 (깃헙 페이지스 및 index.html 직접 열기 지원) -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell"></div>
+    <noscript>
+      <main class="noscript-box">
+        <h1>서울원광초등학교 AI·에듀테크 활용 약속</h1>
+        <p>이 웹앱을 사용하려면 브라우저에서 자바스크립트를 켜 주세요.</p>
+      </main>
+    </noscript>
+
+    <!-- React/빌드 없이 바로 작동하는 순수 자바스크립트 (내용 파일 → 앱 동작 파일) -->
+    <script src="content.js" defer></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>
